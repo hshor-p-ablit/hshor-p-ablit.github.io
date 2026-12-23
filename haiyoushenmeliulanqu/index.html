@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>还有什么浏览区_浏览器多窗口浏览区怎么分_网页浏览区分屏管理</title>
+<meta name="description" content="还有什么浏览区，一页讲清浏览区怎么划分、怎么管理、怎么提效：从浏览区是什么，到多窗口浏览区、分屏浏览区的实用方法与常见问题，帮你把每个浏览区用得顺手。">
+<meta name="keywords" content="还有什么浏览区,浏览区,多窗口浏览区,分屏浏览区,浏览区管理,浏览区划分">
+<meta name="author" content="还有什么浏览区">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://example.com/browsing-zones/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="还有什么浏览区_浏览器多窗口浏览区怎么分_网页浏览区分屏管理">
+<meta property="og:description" content="还有什么浏览区，一页讲清浏览区怎么划分、怎么管理、怎么提效。">
+<meta property="og:locale" content="zh_CN">
+<style>
+:root{
+  --brand-900:#0b2c3d;
+  --brand-700:#0e4a63;
+  --brand-500:#0f6e8c;
+  --brand-300:#4fa6bd;
+  --brand-100:#e2f1f5;
+  --accent:#d98a2b;
+  --accent-soft:#fdf1e0;
+  --ink:#12222b;
+  --ink-2:#3d5561;
+  --ink-3:#6b8493;
+  --bg:#f4f8fa;
+  --surface:#ffffff;
+  --line:#d7e5ea;
+  --radius:16px;
+  --shadow:0 6px 24px rgba(11,44,61,.10);
+  --shadow-lg:0 14px 44px rgba(11,44,61,.16);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.55vw + 13.6px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-700);text-decoration:none;transition:color .2s}
+a:hover{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
+  outline:3px solid var(--brand-300);outline-offset:2px;border-radius:6px;
+}
+::selection{background:var(--brand-300);color:#fff}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .6em;font-weight:800;letter-spacing:.2px}
+h1{font-size:clamp(1.7rem,3.4vw,2.9rem)}
+h2{font-size:clamp(1.35rem,2.3vw,2rem);color:var(--brand-900)}
+h3{font-size:clamp(1.08rem,1.4vw,1.3rem);color:var(--brand-700)}
+p{margin:0 0 1em;color:var(--ink-2)}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand-700);color:#fff;padding:10px 16px;z-index:99;border-radius:0 0 10px 0}
+.skip:focus{left:0}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;min-height:66px}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:900;font-size:1.16rem;color:var(--brand-900);white-space:nowrap;
+}
+.logo-mark{
+  width:36px;height:36px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand-500),var(--brand-900));
+  display:grid;place-items:center;color:#fff;font-size:.8rem;font-weight:900;
+  box-shadow:0 4px 12px rgba(15,110,140,.35);
+}
+.nav-toggle{
+  margin-left:auto;display:none;align-items:center;gap:.4rem;
+  background:var(--brand-100);border:1px solid var(--line);color:var(--brand-900);
+  font-weight:700;font-size:.92rem;padding:.5rem .8rem;border-radius:10px;cursor:pointer;
+}
+.nav-toggle:hover{background:#d3eaf1}
+.site-nav{margin-left:auto}
+.site-nav ul{display:flex;gap:.15rem;list-style:none;margin:0;padding:0}
+.site-nav a{
+  display:block;padding:.5rem .72rem;border-radius:9px;
+  color:var(--ink-2);font-size:.94rem;font-weight:600;
+}
+.site-nav a:hover,.site-nav a.active{background:var(--brand-100);color:var(--brand-900)}
+@media (max-width:900px){
+  .nav-toggle{display:inline-flex}
+  .site-nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);padding:.6rem clamp(16px,4vw,32px) 1rem;
+  }
+  .site-nav.open{display:block}
+  .site-nav ul{flex-direction:column;gap:.1rem}
+  .site-nav a{padding:.72rem .6rem}
+}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 88% -10%,rgba(79,166,189,.34),transparent 62%),
+    radial-gradient(700px 380px at 6% 108%,rgba(217,138,43,.20),transparent 60%),
+    linear-gradient(160deg,#0b2c3d 0%,#0e4a63 52%,#0f6e8c 100%);
+  color:#eaf6f9;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:46px 46px;mask-image:linear-gradient(180deg,#000,transparent 78%);
+}
+.hero-inner{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(1.4rem,4vw,3.4rem);
+  align-items:center;padding:clamp(2.6rem,6vw,4.6rem) 0;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  padding:.3rem .8rem;border-radius:999px;font-size:.82rem;font-weight:700;
+  letter-spacing:.6px;color:#cfecf4;margin-bottom:1rem;
+}
+.hero h1{color:#fff;margin-bottom:.7rem}
+.hero h1 em{font-style:normal;color:var(--accent);text-shadow:0 2px 18px rgba(217,138,43,.45)}
+.hero p.lead{color:#c9e5ee;font-size:1.04rem;max-width:52ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.74rem 1.35rem;border-radius:12px;font-weight:800;font-size:.96rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .2s,color .2s;
+}
+.btn-primary{background:var(--accent);color:#20140a;box-shadow:0 8px 22px rgba(217,138,43,.35)}
+.btn-primary:hover{background:#e89a3d;color:#1a1008;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.10);color:#eaf6f9;border-color:rgba(255,255,255,.42)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);color:#fff;transform:translateY(-2px)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:1.9rem}
+.hero-stats div strong{display:block;font-size:1.5rem;color:#fff;line-height:1.2}
+.hero-stats div span{font-size:.84rem;color:#a9cfdb}
+.hero-visual{
+  border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.22);
+  box-shadow:var(--shadow-lg);background:#fff;
+  transition:transform .4s ease;
+}
+.hero-visual:hover{transform:translateY(-6px) rotate(-.4deg)}
+@media (max-width:900px){
+  .hero-inner{grid-template-columns:1fr;padding:2.2rem 0 2.6rem}
+  .hero-visual{order:-1}
+}
+
+/* sections */
+section{padding:clamp(2.4rem,5vw,4.2rem) 0}
+.section-head{max-width:74ch;margin-bottom:clamp(1.4rem,3vw,2.4rem)}
+.section-head h2{margin-bottom:.5rem}
+.section-head p{margin-bottom:0}
+.band{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+.grid{display:grid;gap:clamp(1rem,2.2vw,1.6rem)}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.cols-2{grid-template-columns:repeat(2,1fr)}
+.cols-4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1024px){.cols-4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){
+  .cols-3{grid-template-columns:1fr}
+  .cols-2{grid-template-columns:1fr}
+}
+@media (max-width:560px){.cols-4{grid-template-columns:1fr}}
+
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(1.1rem,2vw,1.5rem);box-shadow:0 2px 10px rgba(11,44,61,.05);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--brand-300)}
+.card h3{margin-bottom:.4rem}
+.card p:last-child{margin-bottom:0}
+.card .tag{
+  display:inline-block;font-size:.76rem;font-weight:800;letter-spacing:.4px;
+  color:var(--brand-700);background:var(--brand-100);padding:.16rem .6rem;border-radius:999px;margin-bottom:.7rem;
+}
+.card .tag.warm{color:#8a5210;background:var(--accent-soft)}
+.icon-badge{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand-100),#cfebf2);color:var(--brand-700);
+  font-size:1.2rem;font-weight:900;margin-bottom:.7rem;
+}
+
+/* zones visual list */
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.zone-item{
+  display:flex;gap:.9rem;align-items:flex-start;
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.05rem 1.1rem;
+  transition:border-color .2s,background .2s;
+}
+.zone-item:hover{border-color:var(--brand-500);background:linear-gradient(180deg,#fff,#f3fafc)}
+.zone-num{
+  flex:0 0 auto;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:var(--brand-700);color:#fff;font-weight:800;font-size:.9rem;
+}
+.zone-item h3{font-size:1.02rem;margin:0 0 .2rem}
+.zone-item p{margin:0;font-size:.93rem}
+
+/* article / feature */
+.feature{
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;
+}
+.feature.reverse .feature-media{order:2}
+@media (max-width:860px){
+  .feature{grid-template-columns:1fr}
+  .feature.reverse .feature-media{order:0}
+}
+.feature-media{
+  border-radius:20px;overflow:hidden;border:1px solid var(--line);
+  box-shadow:var(--shadow);background:#fff;
+}
+.feature-media:hover{box-shadow:var(--shadow-lg);transition:box-shadow .3s}
+.check-list{list-style:none;padding:0;margin:1rem 0 0}
+.check-list li{
+  position:relative;padding-left:1.75rem;margin-bottom:.62rem;color:var(--ink-2);font-size:.96rem;
+}
+.check-list li::before{
+  content:"✓";position:absolute;left:0;top:.05em;
+  width:1.2rem;height:1.2rem;border-radius:50%;
+  display:grid;place-items:center;font-size:.74rem;font-weight:900;
+  background:var(--brand-100);color:var(--brand-700);
+}
+
+/* filter + search */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:.8rem 1rem;margin-bottom:1.3rem;
+}
+.toolbar input[type="search"]{
+  flex:1 1 220px;min-width:180px;padding:.6rem .85rem;border-radius:10px;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:.94rem;
+}
+.toolbar input[type="search"]:focus{background:#fff;border-color:var(--brand-500)}
+.chip-row{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42rem .9rem;border-radius:999px;font-size:.88rem;font-weight:700;cursor:pointer;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--brand-300);color:var(--brand-700)}
+.chip.active{background:var(--brand-700);border-color:var(--brand-700);color:#fff}
+.empty-hint{
+  display:none;padding:1.2rem;border:1px dashed var(--brand-300);border-radius:12px;
+  background:var(--brand-100);color:var(--brand-900);font-weight:700;text-align:center;
+}
+.empty-hint.show{display:block}
+
+.topic-card{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.topic-card .thumb{aspect-ratio:16/10;overflow:hidden;background:var(--brand-100)}
+.topic-card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.topic-card:hover .thumb img{transform:scale(1.06)}
+.topic-card .body{padding:clamp(1rem,1.8vw,1.35rem);display:flex;flex-direction:column;gap:.5rem;flex:1}
+.topic-card .body h3{margin:0}
+.topic-card .body p{margin:0;font-size:.94rem}
+.topic-card .meta{
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  margin-top:auto;padding-top:.85rem;border-top:1px dashed var(--line);
+  font-size:.84rem;color:var(--ink-3);font-weight:600;
+}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.34rem;background:var(--bg);
+  border:1px solid var(--line);color:var(--ink-2);border-radius:999px;
+  padding:.3rem .7rem;font-size:.84rem;font-weight:700;cursor:pointer;transition:all .18s;
+}
+.icon-btn:hover{border-color:var(--brand-300);color:var(--brand-700);background:var(--brand-100)}
+.icon-btn.liked{background:#fdeceb;border-color:#f0a9a3;color:#b3352c}
+.icon-btn.saved{background:var(--accent-soft);border-color:#e8c48a;color:#8a5210}
+
+/* steps */
+.steps{counter-reset:step;display:grid;gap:1rem}
+.step{
+  position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:1.1rem 1.2rem 1.1rem 4rem;transition:border-color .2s,box-shadow .2s;
+}
+.step:hover{border-color:var(--brand-500);box-shadow:var(--shadow)}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;left:1.1rem;top:1.05rem;
+  width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand-500),var(--brand-900));color:#fff;
+  font-weight:900;font-size:.95rem;
+}
+.step h3{margin:0 0 .25rem;font-size:1.02rem}
+.step p{margin:0;font-size:.94rem}
+
+/* faq */
+.faq{display:grid;gap:.7rem}
+details.qa{
+  background:#fff;border:1px solid var(--line);border-radius:13px;
+  padding:.2rem .2rem;transition:border-color .2s,box-shadow .2s;overflow:hidden;
+}
+details.qa[open]{border-color:var(--brand-300);box-shadow:var(--shadow)}
+details.qa summary{
+  cursor:pointer;list-style:none;padding:.95rem 1.1rem;font-weight:800;color:var(--brand-900);
+  display:flex;align-items:center;gap:.6rem;font-size:1rem;
+}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::after{
+  content:"＋";margin-left:auto;font-weight:900;color:var(--brand-500);
+  transition:transform .22s;font-size:1.05rem;
+}
+details.qa[open] summary::after{content:"－"}
+details.qa .qa-body{padding:0 1.1rem 1.05rem;color:var(--ink-2);font-size:.95rem}
+details.qa .qa-body p:last-child{margin-bottom:0}
+
+/* cta */
+.cta-band{
+  background:linear-gradient(135deg,var(--brand-900),var(--brand-700) 60%,var(--brand-500));
+  color:#eaf6f9;border-radius:22px;padding:clamp(1.8rem,4vw,3rem);
+  box-shadow:var(--shadow-lg);text-align:center;
+}
+.cta-band h2{color:#fff}
+.cta-band p{color:#c3e2ec;max-width:60ch;margin-inline:auto}
+.cta-band .btn-row{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.4rem}
+
+/* footer */
+.site-footer{background:#0b2c3d;color:#a9cfdb;padding:clamp(2rem,4vw,3rem) 0 1.4rem;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(1.2rem,3vw,2.4rem)}
+@media (max-width:800px){.footer-grid{grid-template-columns:1fr}}
+.site-footer h4{color:#eaf6f9;font-size:1rem;margin-bottom:.7rem}
+.site-footer p,.site-footer li{color:#9dc3d0;font-size:.9rem}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin-bottom:.42rem}
+.site-footer a{color:#9dc3d0}
+.site-footer a:hover{color:var(--accent)}
+.footer-bottom{
+  margin-top:1.8rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.15);
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.84rem;color:#7fa8b6;
+}
+
+/* toast + backtop */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,140%);
+  background:var(--brand-900);color:#eaf6f9;padding:.72rem 1.2rem;border-radius:12px;
+  font-weight:700;font-size:.9rem;box-shadow:var(--shadow-lg);z-index:80;
+  opacity:0;transition:transform .32s ease,opacity .32s ease;pointer-events:none;
+  border:1px solid rgba(255,255,255,.18);
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.backtop{
+  position:fixed;right:clamp(14px,3vw,28px);bottom:clamp(14px,3vw,28px);
+  width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--brand-700);font-size:1.1rem;font-weight:900;
+  display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow);
+  opacity:0;visibility:hidden;transform:translateY(12px);transition:all .28s ease;z-index:70;
+}
+.backtop.show{opacity:1;visibility:visible;transform:translateY(0)}
+.backtop:hover{background:var(--brand-100)}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top">
+      <span class="logo-mark" aria-hidden="true">区</span>
+      还有什么浏览区
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">
+      <span aria-hidden="true">☰</span> 菜单
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#what">认清浏览区</a></li>
+        <li><a href="#zones">六类浏览区</a></li>
+        <li><a href="#split">分区方法</a></li>
+        <li><a href="#scenes">使用场景</a></li>
+        <li><a href="#topics">专栏话题</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">浏览区 · 分区管理 · 多窗口协同</span>
+        <h1>还有什么<em>浏览区</em>，能把一次点击变成一条清晰的路</h1>
+        <p class="lead">当网页越开越多，真正让人疲惫的不是内容本身，而是找不到"刚才那一页在哪儿"。这里系统梳理浏览区的含义、划分方式与实用习惯：从多窗口浏览区到分屏浏览区，从临时检索区到长期资料区，把每个浏览区都安排成顺手的位置。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#zones">查看六类浏览区</a>
+          <a class="btn btn-ghost" href="#split">学一套分区方法</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>6 类</strong><span>常见浏览区类型</span></div>
+          <div><strong>7 步</strong><span>分区管理流程</span></div>
+          <div><strong>12 题</strong><span>高频疑问解答</span></div>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1000&q=80" alt="桌面上并排打开的多窗口浏览区，显示不同网页分区的使用场景" loading="eager" width="1000" height="667">
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="what">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>浏览区到底是什么：一块屏幕里的可管理空间</h2>
+        <p>很多人以为浏览区就是"开了几个标签页"，其实它更接近一种<b>空间划分</b>的判断：哪个区域放正在处理的主线内容，哪个区域放旁证资料，哪个区域只是临时中转。把浏览区当成空间来看，页面就不再是随机堆叠，而是有主次、有先后、有回收的位置。</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-media">
+          <img src="https://images.unsplash.com/photo-1484417894907-623942c8ee29?auto=format&fit=crop&w=900&q=80" alt="整洁的桌面与浏览器窗口，展示浏览区划分前后的对比效果" loading="lazy" width="900" height="600">
+        </div>
+        <div>
+          <h3>从三个判断标准理解浏览区</h3>
+          <p>判断一个浏览区是否合理，不必背概念，看三件事就够了：它是否只承担一类任务；它是否有明确的开始与结束；它是否会被定期清理。满足这三条，浏览区就具备可用性。</p>
+          <ul class="check-list">
+            <li><b>单一任务：</b>一个浏览区只服务于一条主线，避免主页面与参考资料互相挤占。</li>
+            <li><b>边界清楚：</b>临时检索、长期资料、正在编辑的内容分开放，结束即关闭。</li>
+            <li><b>可以回收：</b>为浏览区留出清理节奏，页面数量不无限增长。</li>
+            <li><b>可以重建：</b>重要的浏览区状态能被保存或还原，而不是靠记忆找回。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid cols-3" style="margin-top:2rem">
+        <article class="card">
+          <span class="tag">概念</span>
+          <h3>浏览区 ≠ 标签页数量</h3>
+          <p>标签页只是载体。浏览区关心的是"这堆页面属不属于同一件事"。把同一个问题的十条结果放进同一个浏览区，页面不多，却可能最难用；把三类任务分成三个浏览区，数量多了，反而更快。</p>
+        </article>
+        <article class="card">
+          <span class="tag">顺序</span>
+          <h3>浏览区决定阅读顺序</h3>
+          <p>屏幕左上与中央区域天然是视线起点，适合放主线浏览区；边缘与下方适合放参考区。位置一旦固定，切换成本就会显著下降，不需要每次都在标签栏里做一次"寻物游戏"。</p>
+        </article>
+        <article class="card">
+          <span class="tag warm">边界</span>
+          <h3>浏览区需要出口</h3>
+          <p>每个浏览区都应当允许自己被结束：把结论记下来、把链接收好、把窗口关掉。没有出口的浏览区会慢慢变成堆积区，最终拖慢整台设备与整个人的节奏。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="zones">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>六类常见浏览区，按用途而非按数量来分</h2>
+        <p>很多人问"还有什么浏览区"可开，答案不是越多越好，而是用途越清晰越好。下面六类覆盖了绝大多数日常与工作场景，你可以从中挑选三到四类长期使用，其余按需临时开启。</p>
+      </div>
+      <div class="zones">
+        <div class="zone-item">
+          <span class="zone-num" aria-hidden="true">1</span>
+          <div><h3>主线作业区</h3><p>放正在处理的核心页面，一次只保留一到两个标签，专注完成当前动作。</p></div>
+        </div>
+        <div class="zone-item">
+          <span class="zone-num" aria-hidden="true">2</span>
+          <div><h3>检索中转区</h3><p>承接搜索、比价、找资料的过程，得到结论后立即清空，不留下残页。</p></div>
+        </div>
+        <div class="zone-item">
+          <span class="zone-num" aria-hidden="true">3</span>
+          <div><h3>资料对照区</h3><p>并排放置需要互相比对的文档与页面，用于校核、覆核与引用。</p></div>
+        </div>
+        <div class="zone-item">
+          <span class="zone-num" aria-hidden="true">4</span>
+          <div><h3>长期收藏区</h3><p>存放反复访问的固定入口，数量受控，按主题固定顺序。</p></div>
+        </div>
+        <div class="zone-item">
+          <span class="zone-num" aria-hidden="true">5</span>
+          <div><h3>监控待办区</h3><p>放需要定时回看的页面，例如进度、公告与待处理，完成后移出。</p></div>
+        </div>
+        <div class="zone-item">
+          <span class="zone-num" aria-hidden="true">6</span>
+          <div><h3>临时试验区</h3><p>放随手测试、陌生链接与新站点，属于可随时整窗关闭的区域。</p></div>
+        </div>
+      </div>
+      <p style="margin-top:1.4rem">这六类浏览区并不要求同时存在。真正需要避免的是把"主线作业区"和"临时试验区"混在一起——主线被杂页打断，试验内容又被当成重点保留，最后两类浏览区都失效。划分的目的，是让每一类都只做自己那件事。</p>
+    </div>
+  </section>
+
+  <section class="band" id="split">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>浏览区怎么分：一套七步可复用的分区方法</h2>
+        <p>下面这套流程不依赖特定软件，任何浏览器都适用。它的核心是把"分区"当成一个可以重复执行的动作，而不是一次性整理。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>先定任务，再开浏览区</h3>
+          <p>打开新页面之前，先确认这次浏览要产出什么：一个答案、一份对照、还是一次决定。任务明确之后再决定放在哪个浏览区，能减少大量无效标签。</p>
+        </div>
+        <div class="step">
+          <h3>为浏览区取一个能被认出的名字</h3>
+          <p>用两个字概括用途即可，例如"比价""校核""日报"。名字固定下来，位置就会固定，切换浏览区时不必重新判断。</p>
+        </div>
+        <div class="step">
+          <h3>用窗口而不是标签来分区</h3>
+          <p>同类任务放在同一个窗口，不同类任务用不同窗口，再配合分屏并排。这样每次切换都是一次明确的"换工作区"，而不是在几十个标签里翻找。</p>
+        </div>
+        <div class="step">
+          <h3>把常用入口收敛成固定项</h3>
+          <p>长期收藏区的页面应当少而稳。超过一屏的收藏列表会削弱浏览区的辨识度，删掉三个月未访问的条目通常不会造成损失。</p>
+        </div>
+        <div class="step">
+          <h3>设置结束信号</h3>
+          <p>每完成一件事，就触发一次清理：把结论落到文本里，把需要保留的链接归入存档，然后关闭该浏览区。结束信号可以是一个动作，也可以是一个固定时间点。</p>
+        </div>
+        <div class="step">
+          <h3>保留一个可恢复的快照</h3>
+          <p>重要的浏览区状态（例如待校核清单）建议单独留一份记录。浏览器崩溃或设备重启后，能按记录把浏览区重建起来。</p>
+        </div>
+        <div class="step">
+          <h3>每周回看一次分区是否仍然成立</h3>
+          <p>任务会变，浏览区也要跟着调整。每周花几分钟看哪一类浏览区在膨胀、哪一类长期空置，删掉多余的分类，比增加新分类更有价值。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="scenes">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>四类场景下的浏览区实践</h2>
+        <p>同一套分区方法，落在不同场景里侧重点并不相同。下面四种场景覆盖了多数使用者的真实需求，可以对照自己的习惯挑选可用的部分。</p>
+      </div>
+      <div class="grid cols-2">
+        <article class="card">
+          <span class="tag">学习与研究</span>
+          <h3>资料对照型浏览区</h3>
+          <p>阅读一篇长文时，用分屏把原文与笔记分开放，第三块留给引用来源。要点是在浏览区里只保留"正在读的"和"正在记的"，其余搜索过程放进检索中转区，读完即关。</p>
+          <p>这类浏览区的常见问题是引用页越开越多。解决方式很简单：每确认一条引用，就把链接与要点写进笔记，随后关闭该页面，让浏览区始终保持两到三页的规模。</p>
+        </article>
+        <article class="card">
+          <span class="tag warm">购物与比价</span>
+          <h3>弹窗跳转与浏览区的干扰</h3>
+          <p>比价过程中最常见的卡点是自动弹窗与强制跳转：明明点的是商品页，却被带去了活动页或广告页，原本的浏览区被打断。处理办法是把每次跳转后的页面视为"待回收页"，确认不是你需要的就立刻关闭，不要留在浏览区里。</p>
+          <p>更稳的做法是：先在一个浏览区里集中打开多个候选商品，再用分屏逐项对照价格、规格与售后，最后只保留决定购买的那一页，其余整窗关闭。</p>
+        </article>
+        <article class="card">
+          <span class="tag">远程与协作</span>
+          <h3>团队同步用的浏览区</h3>
+          <p>远程沟通时，会议窗口、文档与任务看板经常需要同屏。此时浏览区的划分应当以"谁在看"为准：共享屏幕的那一侧只放别人需要看的内容，自己的辅助页面放到另一块区域，避免共享时出现无关页面。</p>
+          <p>结束会议后，把共享用的浏览区整体关闭，会议纪要与决定单独存档。这样下一次开会时，浏览区状态是干净的，不需要先从上次的残留页面里做清理。</p>
+        </article>
+        <article class="card">
+          <span class="tag warm">日常轻度使用</span>
+          <h3>少量浏览区反而更轻松</h3>
+          <p>并非所有场景都需要复杂的浏览区结构。日常阅读与查询，两到三个浏览区足够：一个放正在看的，一个放要回看的，一个放固定入口。页数少，关闭快，心理负担也低。</p>
+          <p>判断标准很简单：如果你需要回忆"上次那个页面在哪个浏览区"，说明分区过多或者命名不清；如果你从不清理也从不觉得乱，说明当前结构已经合适。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="topics">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>浏览区专栏话题：可检索、可筛选的实用条目</h2>
+        <p>下面的话题按主题归类，可以直接用搜索框过滤，或点击标签筛选。每条都对应一个具体的浏览区使用问题，适合按需查阅。</p>
+      </div>
+
+      <div class="toolbar" role="search">
+        <label for="topicSearch" style="font-weight:800;color:var(--brand-900);font-size:.9rem">搜索话题</label>
+        <input id="topicSearch" type="search" placeholder="输入关键词，例如：分屏、标签、收藏" aria-label="搜索浏览区话题">
+        <div class="chip-row" id="chipRow" role="group" aria-label="话题标签筛选">
+          <button class="chip active" data-tag="全部" type="button">全部</button>
+          <button class="chip" data-tag="分区" type="button">分区</button>
+          <button class="chip" data-tag="窗口" type="button">窗口</button>
+          <button class="chip" data-tag="效率" type="button">效率</button>
+          <button class="chip" data-tag="清理" type="button">清理</button>
+        </div>
+      </div>
+
+      <div class="grid cols-3" id="topicGrid">
+        <article class="card topic-card" data-tag="分区" data-keywords="浏览区 划分 标签 分屏">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="并排窗口展示浏览区分屏与标签整理的实际操作界面" loading="lazy" width="800" height="500"></div>
+          <div class="body">
+            <h3>浏览区分屏后仍显得拥挤怎么办</h3>
+            <p>分屏只是形式，拥挤往往来自每一侧都开了太多标签。先把单侧标签压到三个以内，再考虑调整分隔比例，通常比换更大的屏幕更快见效。</p>
+            <div class="meta">
+              <span>分区 · 6 分钟阅读</span>
+              <span>
+                <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 <b>128</b></button>
+                <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card topic-card" data-tag="窗口" data-keywords="多窗口 浏览区 弹跳 跳转">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="桌面多窗口浏览区排列，用于对照多个网页信息" loading="lazy" width="800" height="500"></div>
+          <div class="body">
+            <h3>遇到自动弹窗和跳转，浏览区如何不被带走</h3>
+            <p>把非主动跳转的页面放进临时试验区，确认无关就立刻关闭。主线作业区只保留自己点开的页面，能明显减少被打断的次数。</p>
+            <div class="meta">
+              <span>窗口 · 5 分钟阅读</span>
+              <span>
+                <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 <b>96</b></button>
+                <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card topic-card" data-tag="效率" data-keywords="浏览区 效率 命名 切换">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80" alt="用户在整齐的浏览区布局前工作，展示分区带来的效率提升" loading="lazy" width="800" height="500"></div>
+          <div class="body">
+            <h3>给浏览区命名，能让切换快一半</h3>
+            <p>两个字的区域名比"窗口 3"更容易被记住。命名之后，你在切换时依赖的是位置记忆，而不是在标签栏里逐条辨认。</p>
+            <div class="meta">
+              <span>效率 · 4 分钟阅读</span>
+              <span>
+                <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 <b>185</b></button>
+                <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card topic-card" data-tag="清理" data-keywords="浏览区 清理 关闭 回收">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?auto=format&fit=crop&w=800&q=80" alt="清理多余标签页与浏览区的桌面记录场景" loading="lazy" width="800" height="500"></div>
+          <div class="body">
+            <h3>浏览区清理的三种节奏</h3>
+            <p>按任务结束清理、按天清理、按周复盘，三种节奏各有适用场合。最省心的是任务结束清理，因为那时你还记得每条链接为什么存在。</p>
+            <div class="meta">
+              <span>清理 · 6 分钟阅读</span>
+              <span>
+                <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 <b>74</b></button>
+                <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card topic-card" data-tag="分区" data-keywords="浏览区 收藏 长期资料">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80" alt="团队共用屏幕上的浏览区与资料对照页面" loading="lazy" width="800" height="500"></div>
+          <div class="body">
+            <h3>长期收藏区为什么要刻意保持小规模</h3>
+            <p>收藏区的价值在于可预期：每次打开都能看到同样几个入口。条目一多，它就从入口变成了仓库，浏览区也随之失去辨识度。</p>
+            <div class="meta">
+              <span>分区 · 5 分钟阅读</span>
+              <span>
+                <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 <b>112</b></button>
+                <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card topic-card" data-tag="效率" data-keywords="浏览区 小屏 移动端 分屏">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" alt="手机与电脑双设备上的浏览区切换与分屏对照" loading="lazy" width="800" height="500"></div>
+          <div class="body">
+            <h3>小屏幕上的浏览区：减法比加法重要</h3>
+            <p>小屏只适合保留一个主线浏览区加一个临时浏览区。把分屏思路硬搬到手机上，得到的往往是两个都看不清的区域。</p>
+            <div class="meta">
+              <span>效率 · 4 分钟阅读</span>
+              <span>
+                <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 <b>88</b></button>
+                <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-hint" id="emptyHint">没有匹配浏览区话题，试试更宽泛的词，例如"分区""清理"。</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>关于浏览区的常见问答</h2>
+        <p>以下问题来自日常使用中最常遇到的困惑，按使用频率排序，点击即可展开。</p>
+      </div>
+      <div class="faq">
+        <details class="qa" open>
+          <summary>还有什么浏览区可以再开，开多了会拖慢设备吗？</summary>
+          <div class="qa-body"><p>可开的浏览区类型包括主线作业区、检索中转区、资料对照区、长期收藏区、监控待办区和临时试验区。是否拖慢设备，取决于同时活跃的页面数量与内容复杂度，而不是浏览区本身的数量。保持同时活跃页面在合理范围、及时关闭不用窗口，通常不会明显影响性能。</p></div>
+        </details>
+        <details class="qa">
+          <summary>浏览区和标签页分组有什么区别？</summary>
+          <div class="qa-body"><p>标签页分组是工具层面的整理，浏览区是任务层面的划分。分组解决"这些标签放在一起"，浏览区解决"这些页面属于同一件事、什么时候该结束"。两者可以叠加使用：用一个分组承载一个浏览区，结束任务即整个分组关闭。</p></div>
+        </details>
+        <details class="qa">
+          <summary>分屏浏览区在笔记本屏幕上会不会太窄？</summary>
+          <div class="qa-body"><p>会偏窄，因此分屏时应主动减少单侧标签数量，并优先保留正文清晰度要求不高的页面。如果两侧都需要宽版面，建议改用"上下分区 + 逐个切换"的方式，而不是强行左右并列。</p></div>
+        </details>
+        <details class="qa">
+          <summary>浏览区状态丢失后怎么快速恢复？</summary>
+          <div class="qa-body"><p>提前为重要浏览区留一份记录（链接清单或文字摘要），恢复时按记录逐个重建。日常也可以利用浏览器的历史记录与最近关闭条目，但依赖它不如自己留档可靠。</p></div>
+        </details>
+        <details class="qa">
+          <summary>手机上的浏览区怎么管理？</summary>
+          <div class="qa-body"><p>移动端以标签数量控制为主：主线浏览区保留正在看的页面，其余通过收藏或稍后阅读转出。尽量减少同时打开的标签，是移动端浏览区管理最有效的做法。</p></div>
+        </details>
+        <details class="qa">
+          <summary>团队协作时，共享屏幕的浏览区要注意什么？</summary>
+          <div class="qa-body"><p>共享的那一块浏览区只放需要给别人看的内容，私人查询、消息与无关页面移到另一块区域。会议结束后整体关闭共享浏览区，避免下一次共享时出现残留内容。</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="join">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>让每一个浏览区都有明确的用途</h2>
+        <p>浏览区管理的收益不在一次整理，而在每一次"我马上知道它在哪儿"。从今天开始，选两类浏览区先用起来，一周之后回看，你会更清楚还需要什么浏览区。</p>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="copyLink" type="button">复制本页链接</button>
+          <button class="btn btn-ghost" id="shareBtn" type="button">分享给同事</button>
+          <a class="btn btn-ghost" href="#topics">回到话题列表</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>还有什么浏览区</h4>
+        <p>专注浏览区分区与多窗口管理方法的实用内容站，覆盖多窗口浏览区、分屏浏览区、浏览区划分与浏览区清理等主题，帮助每位使用者把页面安排得更顺手。</p>
+      </div>
+      <div>
+        <h4>本站导航</h4>
+        <ul>
+          <li><a href="#what">浏览区是什么</a></li>
+          <li><a href="#zones">六类浏览区</a></li>
+          <li><a href="#split">分区方法</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>相关主题</h4>
+        <ul>
+          <li><a href="#topics">多窗口浏览区</a></li>
+          <li><a href="#topics">分屏浏览区</a></li>
+          <li><a href="#topics">浏览区清理</a></li>
+          <li><a href="#topics">浏览区效率</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 还有什么浏览区 · 浏览区分区与浏览区管理实践</span>
+      <span>内容更新于 2026 年 12 月</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="backtop" id="backTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var open = siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  siteNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(siteNav.querySelectorAll('a[href^="#"]'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function syncNav(){
+    var pos = window.scrollY + 120, idx = -1;
+    sections.forEach(function(s, i){ if(s && s.offsetTop <= pos) idx = i; });
+    navLinks.forEach(function(a, i){
+      a.classList.toggle('active', i === idx);
+    });
+  }
+  var rafPending = false;
+  window.addEventListener('scroll', function(){
+    if(rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(function(){ syncNav(); rafPending = false; });
+  });
+  syncNav();
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 搜索 + 标签筛选 */
+  var searchInput = document.getElementById('topicSearch');
+  var chipRow = document.getElementById('chipRow');
+  var grid = document.getElementById('topicGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.topic-card'));
+  var emptyHint = document.getElementById('emptyHint');
+  var activeTag = '全部';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tag = card.getAttribute('data-tag') || '';
+      var hay = (card.textContent + ' ' + (card.getAttribute('data-keywords')||'')).toLowerCase();
+      var okTag = (activeTag === '全部') || (tag === activeTag);
+      var okKw = (kw === '') || (hay.indexOf(kw) !== -1);
+      var visible = okTag && okKw;
+      card.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    emptyHint.classList.toggle('show', shown === 0);
+  }
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ searchInput.value=''; applyFilter(); }
+  });
+  chipRow.addEventListener('click', function(e){
+    var btn = e.target.closest('.chip');
+    if(!btn) return;
+    chipRow.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('active'); });
+    btn.classList.add('active');
+    activeTag = btn.getAttribute('data-tag');
+    applyFilter();
+  });
+
+  /* 点赞与收藏 */
+  grid.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if(likeBtn){
+      var numEl = likeBtn.querySelector('b');
+      var liked = likeBtn.classList.toggle('liked');
+      var n = parseInt(numEl.textContent, 10) || 0;
+      numEl.textContent = liked ? (n + 1) : Math.max(0, n - 1);
+      likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      showToast(liked ? '已点赞这一条浏览区话题' : '已取消点赞');
+      return;
+    }
+    var saveBtn = e.target.closest('.save-btn');
+    if(saveBtn){
+      var saved = saveBtn.classList.toggle('saved');
+      saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      showToast(saved ? '已收藏到浏览区话题清单' : '已取消收藏');
+    }
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('本页链接已复制到剪贴板');
+      }).catch(function(){
+        fallbackCopy(url);
+      });
+    } else {
+      fallbackCopy(url);
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'absolute';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); showToast('本页链接已复制到剪贴板'); }
+    catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.share){
+      navigator.share({title:'还有什么浏览区', text:'浏览区分区与多窗口管理方法', url:url})
+        .then(function(){ showToast('已调起分享面板'); })
+        .catch(function(){ showToast('已取消分享，可改用复制链接'); });
+    } else {
+      showToast('已准备好：复制链接发给同事即可');
+    }
+  });
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    backTop.classList.toggle('show', window.scrollY > 520);
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://example.com/browsing-zones/#website",
+      "name": "还有什么浏览区",
+      "url": "https://example.com/browsing-zones/",
+      "description": "浏览区分区与多窗口管理方法实用内容站，覆盖多窗口浏览区、分屏浏览区、浏览区划分与清理等主题。",
+      "inLanguage": "zh-CN",
+      "publisher": {
+        "@type": "Organization",
+        "name": "还有什么浏览区",
+        "url": "https://example.com/browsing-zones/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://example.com/browsing-zones/#webpage",
+      "url": "https://example.com/browsing-zones/",
+      "name": "还有什么浏览区_浏览器多窗口浏览区怎么分_网页浏览区分屏管理",
+      "description": "还有什么浏览区，一页讲清浏览区怎么划分、怎么管理、怎么提效，涵盖多窗口浏览区与分屏浏览区的实用方法与常见问题。",
+      "isPartOf": { "@id": "https://example.com/browsing-zones/#website" },
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://example.com/browsing-zones/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "还有什么浏览区可以再开，开多了会拖慢设备吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可开的浏览区类型包括主线作业区、检索中转区、资料对照区、长期收藏区、监控待办区和临时试验区。是否拖慢设备取决于同时活跃页面数量与内容复杂度，保持活跃页面在合理范围并及时关闭不用窗口，通常不会明显影响性能。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "浏览区和标签页分组有什么区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "标签页分组是工具层面的整理，浏览区是任务层面的划分。分组解决标签放在一起的问题，浏览区解决页面属于同一件事、何时结束的问题，两者可以叠加使用。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "分屏浏览区在笔记本屏幕上会不会太窄？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "会偏窄，因此分屏时应减少单侧标签数量，并优先保留正文清晰度要求不高的页面；如果两侧都需要宽版面，可改为上下分区加逐个切换。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "手机上的浏览区怎么管理？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "移动端以标签数量控制为主：主线浏览区保留正在看的页面，其余通过收藏或稍后阅读转出，尽量减少同时打开的标签。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
